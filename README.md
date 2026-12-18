@@ -57,14 +57,14 @@ The notebook stores the held-out test metrics and runtime measurements in `final
 
 | Model | Version | Test PR-AUC (AP) | Test F1 | Fit time (s) | Prediction time (s) | Tuning time (s) |
 |---|---|---:|---:|---:|---:|---:|
-| DecisionTreeClassifier | Baseline | — | — | — | — | N/A |
-| DecisionTreeClassifier | Tuned | — | — | — | — | — |
-| RandomForestClassifier | Baseline | — | — | — | — | N/A |
-| RandomForestClassifier | Tuned | — | — | — | — | — |
-| AdaBoostClassifier | Baseline | — | — | — | — | N/A |
-| AdaBoostClassifier | Tuned | — | — | — | — | — |
-| HistGradientBoostingClassifier | Baseline | — | — | — | — | N/A |
-| HistGradientBoostingClassifier | Tuned | — | — | — | — | — |
+| DecisionTreeClassifier | Baseline | 0.6309 | 0.7940 | 34.8259 | 0.0204 | N/A |
+| DecisionTreeClassifier | Tuned | 0.7297 | 0.8404 | 1.2364 | 0.0074 | 52.8072 |
+| RandomForestClassifier | Baseline | 0.8925 | 0.9022 | 408.5342 | 0.8083 | N/A |
+| RandomForestClassifier | Tuned | 0.8723 | 0.8515 | 204.6453 | 0.3065 | 777.8694 |
+| AdaBoostClassifier | Baseline | 0.7812 | 0.7475 | 113.9735 | 0.2510 | N/A |
+| AdaBoostClassifier | Tuned | 0.8775 | 0.8817 | 327.0995 | 0.2878 | 1929.8316 |
+| HistGradientBoostingClassifier | Baseline | 0.5959 | 0.5935 | 1.8047 | 0.0509 | N/A |
+| HistGradientBoostingClassifier | Tuned | 0.8493 | 0.8525 | 2.3809 | 0.1240 | 85.5758 |
 
 For the tuned models, `final_df` also contains `cv_pr_auc`, `cv_f1`, and `best_params`. These cross-validation scores come from the tuning stage on the 30% stratified training subset, so they should be kept separate from the held-out test metrics in the table above.
 
@@ -108,4 +108,5 @@ jupyter notebook
 
 Open the notebook and run its cells from top to bottom. The dataset is downloaded from OpenML by the notebook using `requests` and saved under `/data`. Make sure the environment has an internet connection and permission to create and write to that directory.
 
+> [!Warning]
 **Note:** `RandomizedSearchCV` can take a significant amount of time, particularly for `RandomForestClassifier`. The notebook runs hyperparameter tuning on a stratified 30% subset of the training data and constrains `max_depth` in the Random Forest search space to keep the benchmark more manageable. Actual runtimes depend on the machine and available CPU resources.
